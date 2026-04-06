@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500&display=swap');
+
+@theme {
+  /* Refined Colors */
+  --color-background: #FFFFFF;
+  --color-primary: #050505;
+  --color-secondary: #6F6F6F;
+  
+  /* Fonts */
+  --font-display: "Instrument Serif", serif;
+  --font-body: "Inter", sans-serif;
+
+  /* Award-Winning Cinematic Animations */
+  --animate-reveal: reveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-reveal-delay-1: reveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+  --animate-reveal-delay-2: reveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+  --animate-reveal-delay-3: reveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
+}
+
+/* Blur-reveal keyframes for that Awwwards feel */
+@keyframes reveal {
+  0% { 
+    opacity: 0; 
+    transform: translateY(40px) scale(0.97); 
+    filter: blur(12px);
+  }
+  100% { 
+    opacity: 1; 
+    transform: translateY(0) scale(1); 
+    filter: blur(0);
+  }
+}
+
+/* Prevent flash before animation starts, optimize rendering */
+.animate-reveal,
+.animate-reveal-delay-1,
+.animate-reveal-delay-2,
+.animate-reveal-delay-3 {
+  opacity: 0;
+  will-change: transform, opacity, filter;
+}
